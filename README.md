@@ -11,17 +11,16 @@ Les 3 zones sont la Forêt de cristal, les Canyons de braise et la Base humaine.
 
 • Les règles et mécaniques principales
 
-    Le joueur choisit un héros : Colosse, Psionique ou Rôdeur.
 
-    Il se déplace sur une carte textuelle affichée dans Blazor WebAssembly.
+Le joueur choisit un héros : Colosse, Psionique ou Rôdeur.
 
-    Les cases peuvent contenir un monstre, une caisse, une porte ou un portail.
+Il se déplace sur une carte textuelle affichée dans Blazor WebAssembly.
 
-    Le BadgeAccès ouvre la porte de la base, où attend le boss.
+Les cases peuvent contenir un monstre, une caisse, une porte ou un portail.
 
-    Le but : trouver le badge, survivre aux combats, équiper le héros et vaincre le Commandant.
+Le BadgeAccès ouvre la porte de la base, où attend le boss.
 
-
+Le but : trouver le badge, survivre aux combats, équiper le héros et vaincre le Commandant.
 • Une documentation technique (diagramme de classes)
 
 
