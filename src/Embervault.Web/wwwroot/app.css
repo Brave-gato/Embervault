@@ -1,0 +1,330 @@
+/* Responsable : Personne 4 (Interface Blazor)
+   Style pixel art d'Embervault. */
+
+:root {
+    --taille-case: 48px;          /* tuile 16x16 affichée en x3 */
+    --fond: #1a1020;
+    --cadre: #2b1d33;
+    --bordure: #f08a24;
+    --texte: #f4e9d8;
+    --texte-doux: #b9a7c2;
+    --braise: #e8532a;
+    --cristal: #9b5de5;
+    --energie: #3fc1e0;
+    --xp: #f5c542;
+    --metal: #7a8290;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* Le plus important pour le pixel art : pas de flou quand on agrandit. */
+.sprite {
+    image-rendering: pixelated;
+    width: var(--taille-case);
+    height: var(--taille-case);
+}
+
+.sprite-grand {
+    width: 64px;
+    height: 64px;
+}
+
+.sprite-geant {
+    width: 96px;
+    height: 96px;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.entete h1 {
+    text-align: center;
+    color: var(--bordure);
+    font-size: 24px;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0 var(--braise);
+}
+
+h2, h3 {
+    font-size: 12px;
+    color: var(--xp);
+    margin-top: 0;
+}
+
+/* Cadre "rétro" : bordure épaisse sans arrondi */
+.cadre {
+    background: var(--cadre);
+    border: 4px solid var(--bordure);
+    box-shadow: 4px 4px 0 #000;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.bouton {
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--texte);
+    background: var(--braise);
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bouton:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+.bouton:disabled {
+    background: var(--metal);
+    cursor: not-allowed;
+}
+
+.bouton-principal {
+    background: var(--cristal);
+    font-size: 12px;
+    padding: 12px 20px;
+}
+
+.bouton-petit {
+    padding: 4px 8px;
+    font-size: 8px;
+}
+
+.bouton-petit .sprite {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- Accueil ---------- */
+
+.accueil {
+    text-align: center;
+}
+
+.champ {
+    display: block;
+    margin: 16px 0;
+}
+
+.champ input {
+    font-family: inherit;
+    font-size: 12px;
+    margin-left: 8px;
+    padding: 6px;
+    background: var(--fond);
+    color: var(--texte);
+    border: 3px solid var(--bordure);
+}
+
+.choix-classes {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+.carte-classe {
+    font-family: inherit;
+    color: var(--texte);
+    background: var(--fond);
+    border: 4px solid var(--metal);
+    padding: 12px;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.carte-classe small {
+    color: var(--texte-doux);
+    font-size: 8px;
+}
+
+.carte-classe.choisie {
+    border-color: var(--xp);
+    background: var(--cadre);
+}
+
+.erreur {
+    color: var(--braise);
+}
+
+/* ---------- Jeu ---------- */
+
+.jeu {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    outline: none;
+}
+
+.grille {
+    display: grid;
+    gap: 0;
+    border: 4px solid #000;
+    width: fit-content;
+}
+
+.case {
+    width: var(--taille-case);
+    height: var(--taille-case);
+    background-size: cover;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fleches {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.fiche-entete {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.stats {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 12px;
+}
+
+.equipement,
+.vide {
+    color: var(--texte-doux);
+}
+
+.ligne-objet {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ligne-objet .sprite {
+    width: 32px;
+    height: 32px;
+}
+
+.ligne-objet span {
+    flex: 1;
+}
+
+.journal p,
+.journal-combat p {
+    margin: 4px 0;
+    font-size: 8px;
+}
+
+/* ---------- Barres ---------- */
+
+.barre {
+    position: relative;
+    height: 16px;
+    background: #000;
+    border: 2px solid #000;
+    margin: 4px 0;
+}
+
+.barre-remplie {
+    height: 100%;
+}
+
+.barre-pv { background: var(--braise); }
+.barre-energie { background: var(--energie); }
+.barre-xp { background: var(--xp); }
+
+.barre-texte {
+    position: absolute;
+    inset: 0;
+    font-size: 8px;
+    line-height: 12px;
+    padding-left: 4px;
+    text-shadow: 1px 1px 0 #000;
+}
+
+/* ---------- Combat et fin de partie ---------- */
+
+.voile {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.combat,
+.fin {
+    width: min(600px, 95vw);
+    text-align: center;
+}
+
+.combattants {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.combattant {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.combattant .barre {
+    width: 100%;
+}
+
+.versus {
+    font-size: 16px;
+    color: var(--braise);
+}
+
+.journal-combat {
+    background: var(--fond);
+    border: 3px solid #000;
+    padding: 8px;
+    margin: 12px 0;
+    min-height: 90px;
+    text-align: left;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}

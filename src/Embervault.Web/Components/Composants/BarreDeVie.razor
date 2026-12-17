@@ -1,0 +1,18 @@
+@* Responsable : Personne 4 (Interface Blazor)
+   Barre de progression réutilisable : PV, énergie ou XP. *@
+
+<div class="barre">
+    <div class="barre-remplie barre-@Couleur" style="width: @(Pourcentage)%;"></div>
+    <span class="barre-texte">@Libelle @Valeur/@Max</span>
+</div>
+
+@code {
+    [Parameter] public int Valeur { get; set; }
+    [Parameter] public int Max { get; set; }
+    [Parameter] public string Libelle { get; set; } = "PV";
+
+    /// <summary>"pv", "energie" ou "xp".</summary>
+    [Parameter] public string Couleur { get; set; } = "pv";
+
+    private int Pourcentage => Max <= 0 ? 0 : Math.Clamp(Valeur * 100 / Max, 0, 100);
+}

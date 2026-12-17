@@ -1,0 +1,126 @@
+@page "/jeu"
+@inject ServicePartie Service
+@inject NavigationManager Navigation
+
+@* Responsable : Personne 4 (Interface Blazor) *@
+
+@if (Service.Partie is null)
+{
+    <section class="cadre">
+        <p>Aucune partie en cours.</p>
+        <a class="bouton" href="/">Commencer une partie</a>
+    </section>
+}
+else
+{
+    var partie = Service.Partie;
+    var zone = partie.ZoneActuelle;
+
+    <div class="jeu" tabindex="0" @ref="zoneJeu" @onkeydown="ToucheAppuyee" @onkeydown:preventDefault="true">
+
+        @* ---------- Colonne gauche : la carte ---------- *@
+        <section class="colonne-carte cadre">
+            <h2>Zone @(partie.IndexZone + 1) : @zone.Nom</h2>
+
+            <div class="grille" style="grid-template-columns: repeat(@zone.Largeur, var(--taille-case));">
+                @for (int y = 0; y < zone.Hauteur; y++)
+                {
+                    for (int x = 0; x < zone.Largeur; x++)
+                    {
+                        <CaseCarte Cellule="zone.GetCase(x, y)"
+                                   Theme="@zone.Theme"
+                                   Heros="@(x == partie.PositionX && y == partie.PositionY ? partie.Heros : null)" />
+                    }
+                }
+            </div>
+
+            <div class="fleches">
+                <button class="bouton" @onclick="() => Deplacer(Direction.Haut)">▲</button>
+                <div>
+                    <button class="bouton" @onclick="() => Deplacer(Direction.Gauche)">◀</button>
+                    <button class="bouton" @onclick="() => Deplacer(Direction.Bas)">▼</button>
+                    <button class="bouton" @onclick="() => Deplacer(Direction.Droite)">▶</button>
+                </div>
+            </div>
+        </section>
+
+        @* ---------- Colonne droite : héros, inventaire, journal ---------- *@
+        <aside class="colonne-infos">
+            <FicheHeros Heros="partie.Heros" />
+            <ListeInventaire Heros="partie.Heros" QuandUtilise="UtiliserObjet" />
+
+            <section class="cadre journal">
+                <h3>Journal</h3>
+                @foreach (var message in partie.Journal.Reverse().Take(8))
+                {
+                    <p>@message</p>
+                }
+            </section>
+        </aside>
+
+        @* ---------- Fenêtre de combat ---------- *@
+        @if (partie.CombatEnCours is not null)
+        {
+            <PanneauCombat Partie="partie" QuandChange="StateHasChanged" />
+        }
+
+        @* ---------- Fin de partie ---------- *@
+        @if (partie.EstTerminee)
+        {
+            <div class="voile">
+                <section class="cadre fin">
+                    <h2>@(partie.EstGagnee ? "VICTOIRE !" : "GAME OVER")</h2>
+                    <p>@(partie.EstGagnee ? "Embervault est libérée." : "Les humains ont pris la planète...")</p>
+                    <button class="bouton bouton-principal" @onclick="Rejouer">Rejouer</button>
+                </section>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private ElementReference zoneJeu;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Donne le focus à la zone de jeu pour que le clavier fonctionne tout de suite.
+        if (firstRender && Service.Partie != null)
+        {
+            await zoneJeu.FocusAsync();
+        }
+    }
+
+    private void ToucheAppuyee(KeyboardEventArgs e)
+    {
+        Direction? direction = e.Key switch
+        {
+            "ArrowUp" or "z" or "Z" => Direction.Haut,
+            "ArrowDown" or "s" or "S" => Direction.Bas,
+            "ArrowLeft" or "q" or "Q" => Direction.Gauche,
+            "ArrowRight" or "d" or "D" => Direction.Droite,
+            _ => null
+        };
+
+        if (direction != null)
+        {
+            Deplacer(direction.Value);
+        }
+    }
+
+    private void Deplacer(Direction direction)
+    {
+        // Ne fonctionnera qu'une fois Partie.Deplacer() écrite (Personne 3).
+        Service.Partie?.Deplacer(direction);
+    }
+
+    private void UtiliserObjet(Objet objet)
+    {
+        Service.Partie?.UtiliserObjet(objet);
+    }
+
+    private void Rejouer()
+    {
+        Service.Abandonner();
+        Navigation.NavigateTo("/");
+    }
+}

@@ -1,0 +1,34 @@
+@* Responsable : Personne 4 (Interface Blazor)
+   Inventaire du héros, avec un bouton Utiliser ou Équiper selon le type d'objet. *@
+
+<section class="cadre inventaire">
+    <h3>Inventaire @Heros.Inventaire.Objets.Count/@Heros.Inventaire.Capacite</h3>
+
+    @if (Heros.Inventaire.Objets.Count == 0)
+    {
+        <p class="vide">Vide</p>
+    }
+
+    @foreach (var objet in Heros.Inventaire.Objets.ToList())
+    {
+        <div class="ligne-objet" title="@objet.Description">
+            <img class="sprite" src="@objet.Sprite" alt="@objet.Nom" />
+            <span>@objet.Nom</span>
+
+            @* POLYMORPHISME via les interfaces : le bouton dépend de ce que l'objet sait faire. *@
+            @if (objet is IEquipable)
+            {
+                <button class="bouton bouton-petit" @onclick="() => QuandUtilise.InvokeAsync(objet)">Équiper</button>
+            }
+            else if (objet is IUtilisable)
+            {
+                <button class="bouton bouton-petit" @onclick="() => QuandUtilise.InvokeAsync(objet)">Utiliser</button>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Heros Heros { get; set; } = default!;
+    [Parameter] public EventCallback<Objet> QuandUtilise { get; set; }
+}

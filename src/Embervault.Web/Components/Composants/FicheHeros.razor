@@ -1,0 +1,31 @@
+@* Responsable : Personne 4 (Interface Blazor)
+   Statistiques du héros. *@
+
+<section class="cadre fiche-heros">
+    <div class="fiche-entete">
+        <img class="sprite sprite-grand" src="@Heros.Sprite" alt="@Heros.Nom" />
+        <div>
+            <h3>@Heros.Nom</h3>
+            <small>@Heros.GetType().Name · niveau @Heros.Niveau</small>
+        </div>
+    </div>
+
+    <BarreDeVie Libelle="PV" Couleur="pv" Valeur="Heros.PointsDeVie" Max="Heros.PointsDeVieMax" />
+    <BarreDeVie Libelle="EN" Couleur="energie" Valeur="Heros.Energie" Max="Heros.EnergieMax" />
+    <BarreDeVie Libelle="XP" Couleur="xp" Valeur="Heros.Experience" Max="Heros.ExperiencePourNiveauSuivant" />
+
+    <ul class="stats">
+        <li>ATQ @Heros.Attaque</li>
+        <li>DEF @Heros.Defense</li>
+        <li>ÉCLATS @Heros.Eclats</li>
+    </ul>
+
+    <p class="equipement">
+        Arme : @(Heros.ArmeEquipee?.Nom ?? "aucune")<br />
+        Armure : @(Heros.ArmureEquipee?.Nom ?? "aucune")
+    </p>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Heros Heros { get; set; } = default!;
+}

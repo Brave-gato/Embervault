@@ -1,0 +1,35 @@
+@* Responsable : Personne 4 (Interface Blazor)
+   Affiche une case de la carte : la tuile de fond, puis ce qui se trouve dessus. *@
+
+<div class="case" style="background-image: url('@SpriteFond');">
+    @if (Heros != null)
+    {
+        <img class="sprite" src="@Heros.Sprite" alt="@Heros.Nom" />
+    }
+    else if (Cellule.Envahisseur != null)
+    {
+        <img class="sprite" src="@Cellule.Envahisseur.Sprite" alt="@Cellule.Envahisseur.Nom" />
+    }
+    else if (Cellule.Caisse != null)
+    {
+        <img class="sprite" src="@Cellule.Caisse.Sprite" alt="Caisse" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Case Cellule { get; set; } = default!;
+
+    /// <summary>"foret", "canyon" ou "base" : choisit les tuiles de la zone.</summary>
+    [Parameter] public string Theme { get; set; } = "foret";
+
+    /// <summary>Le héros, s'il se trouve sur cette case.</summary>
+    [Parameter] public Heros? Heros { get; set; }
+
+    private string SpriteFond => Cellule.Type switch
+    {
+        TypeCase.Mur => $"sprites/tuiles/mur-{Theme}.png",
+        TypeCase.Porte => "sprites/tuiles/porte.png",
+        TypeCase.Portail => "sprites/tuiles/portail.png",
+        _ => $"sprites/tuiles/sol-{Theme}.png"
+    };
+}
