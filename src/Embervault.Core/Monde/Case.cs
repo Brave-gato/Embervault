@@ -1,4 +1,4 @@
-// Responsable : Personne 3 (Monde et partie)
+// Responsable : Abdelhakim (Monde et partie)
 
 using Embervault.Core.Personnages;
 
@@ -34,6 +34,9 @@ public class Case
     public void OuvrirPorte()
     {
         // TODO (Personne 3) : si Type est Porte, le changer en Sol.
-        throw new NotImplementedException();
+        if (Type == TypeCase.Porte)
+        {
+            Type = TypeCase.Sol;
+        }
     }
 }
