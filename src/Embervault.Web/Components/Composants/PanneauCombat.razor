@@ -1,0 +1,82 @@
+@* Responsable : Personne 4 (Interface Blazor)
+   Fenêtre de combat affichée par-dessus la carte. *@
+
+@if (Partie.CombatEnCours is { } combat)
+{
+    var heros = combat.Heros;
+    var ennemi = combat.Ennemi;
+
+<div class="voile">
+    <section class="cadre combat">
+        <div class="combattants">
+            <div class="combattant">
+                <img class="sprite sprite-geant" src="@heros.Sprite" alt="@heros.Nom" />
+                <strong>@heros.Nom</strong>
+                <BarreDeVie Libelle="PV" Couleur="pv" Valeur="heros.PointsDeVie" Max="heros.PointsDeVieMax" />
+                <BarreDeVie Libelle="EN" Couleur="energie" Valeur="heros.Energie" Max="heros.EnergieMax" />
+            </div>
+
+            <span class="versus">VS</span>
+
+            <div class="combattant">
+                <img class="sprite sprite-geant" src="@ennemi.Sprite" alt="@ennemi.Nom" />
+                <strong>@ennemi.Nom</strong>
+                <BarreDeVie Libelle="PV" Couleur="pv" Valeur="ennemi.PointsDeVie" Max="ennemi.PointsDeVieMax" />
+            </div>
+        </div>
+
+        <div class="journal-combat">
+            @foreach (var message in combat.Journal.TakeLast(5))
+            {
+                <p>@message</p>
+            }
+        </div>
+
+        @if (combat.EstTermine)
+        {
+            <button class="bouton bouton-principal" @onclick="Fermer">Continuer</button>
+        }
+        else
+        {
+            <div class="actions">
+                <button class="bouton" @onclick="() => Jouer(ActionCombat.Attaquer)">Attaquer</button>
+                <button class="bouton" disabled="@(!heros.PeutUtiliserCompetence)"
+                        title="@heros.DescriptionCompetence"
+                        @onclick="() => Jouer(ActionCombat.Competence)">
+                    @heros.NomCompetence (@heros.CoutCompetence EN)
+                </button>
+                <button class="bouton" @onclick="() => Jouer(ActionCombat.Fuir)">Fuir</button>
+            </div>
+
+            @* Les potions utilisables pendant le combat *@
+            <div class="actions">
+                @foreach (var objet in heros.Inventaire.Objets.Where(o => o is IUtilisable).ToList())
+                {
+                    <button class="bouton bouton-petit" @onclick="() => Jouer(ActionCombat.UtiliserObjet, objet)">
+                        <img class="sprite" src="@objet.Sprite" alt="" /> @objet.Nom
+                    </button>
+                }
+            </div>
+        }
+    </section>
+</div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Partie Partie { get; set; } = default!;
+
+    /// <summary>Prévient la page parente qu'elle doit se redessiner.</summary>
+    [Parameter] public EventCallback QuandChange { get; set; }
+
+    private async Task Jouer(ActionCombat action, Objet? objet = null)
+    {
+        Partie.JouerActionCombat(action, objet);
+        await QuandChange.InvokeAsync();
+    }
+
+    private async Task Fermer()
+    {
+        Partie.TerminerCombat();
+        await QuandChange.InvokeAsync();
+    }
+}

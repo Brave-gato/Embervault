@@ -1,0 +1,61 @@
+@page "/"
+@inject ServicePartie Service
+@inject NavigationManager Navigation
+
+@* Responsable : Personne 4 (Interface Blazor) *@
+
+<section class="accueil cadre">
+    <p class="intro">
+        Les humains ont envahi Embervault pour piller ses cristaux.
+        Choisissez votre héros et repoussez-les !
+    </p>
+
+    <label class="champ">
+        Nom du héros
+        <input @bind="nom" maxlength="16" placeholder="Ex. Zork" />
+    </label>
+
+    <div class="choix-classes">
+        @foreach (var classe in classes)
+        {
+            <button class="carte-classe @(classe.Nom == classeChoisie ? "choisie" : "")"
+                    @onclick="() => classeChoisie = classe.Nom">
+                <img class="sprite sprite-grand" src="@classe.Sprite" alt="@classe.Nom" />
+                <strong>@classe.Nom</strong>
+                <small>@classe.Description</small>
+            </button>
+        }
+    </div>
+
+    @if (erreur != null)
+    {
+        <p class="erreur">@erreur</p>
+    }
+
+    <button class="bouton bouton-principal" @onclick="Commencer">Défendre la planète</button>
+</section>
+
+@code {
+    private string nom = "";
+    private string classeChoisie = "Grondak";
+    private string? erreur;
+
+    private readonly (string Nom, string Sprite, string Description)[] classes =
+    {
+        ("Grondak", "sprites/heros/grondak.png", "Colosse. Charge sismique : dégâts x2."),
+        ("Mentharys", "sprites/heros/mentharys.png", "Psionique. Onde mentale : ignore la défense."),
+        ("Nyxar", "sprites/heros/nyxar.png", "Rôdeur. Frappe furtive : coups critiques.")
+    };
+
+    private void Commencer()
+    {
+        if (string.IsNullOrWhiteSpace(nom))
+        {
+            erreur = "Donnez un nom à votre héros.";
+            return;
+        }
+
+        Service.NouvellePartie(nom.Trim(), classeChoisie);
+        Navigation.NavigateTo("/jeu");
+    }
+}
